@@ -1,87 +1,139 @@
-🛡️ Phishing & Social Engineering Detection System
-Đồ án Tốt nghiệp: Hệ thống Ứng dụng Large Language Models - LLMs trong phát hiện tấn công Lừa đảo (Phishing) và Kỹ nghệ xã hội (Social Engineering)
+Phishing & Social Engineering Detection System
 
-Giới thiệu: Dự án này là một giải pháp an ninh mạng tích hợp, giúp người dùng phát hiện các mối đe dọa từ tin nhắn văn bản (SMS, Email, Chat) và đường dẫn (URL) độc hại. Hệ thống sử dụng mô hình học sâu chuyên biệt (Fine-tuned XLM-R) để đạt độ chính xác cao nhất và giảm thiểu báo động giả.
+**Graduation Thesis:** Applying Large Language Models (LLMs) to Detect Phishing and Social Engineering Attacks
 
-Tính năng nổi bật: 
-  Sử dụng mô hình XLM-R (đã fine-tune cho tiếng Việt) để phân loại nhanh văn bản với độ trễ thấp.
-  Trả về nhãn "Độc hại/An toàn" nhanh chóng.
-  Lưu trữ & Thống kê: Tích hợp Supabase để lưu trữ lịch sử nhằm tra cứu, phục vụ việc tái huấn luyện mô hình sau này.
-  Modern Deployment: Kiến trúc tách biệt (Decoupled) với Backend chạy trên Docker (Hugging Face Spaces) và Frontend trên Vercel.
+🔗 **Live Demo:** [phishing-and-social-engineering-det-two.vercel.app](https://phishing-and-social-engineering-det-two.vercel.app/)
 
-Hệ thống hoạt động dựa trên luồng xử lý dữ liệu thông minh:
-  Input: Người dùng nhập văn bản hoặc URL.
-  Preprocessor: Xác định định dạng đầu vào (Text hay URL).
-  XLM-R: Phân tích ngữ nghĩa văn bản.
-  Output: Kết quả cuối cùng.
+## Overview
 
-Công nghệ sử dụng (Tech Stack):
-  Backend (API & AI Core)
-  Language: Python 3.10
-  Framework: FastAPI (High performance async API)
+This project is an integrated cybersecurity solution that helps users detect threats in text messages (SMS, email, chat) and malicious URLs. The system uses a specialized deep learning model (fine-tuned XLM-R) to achieve high accuracy and minimize false positives.
 
-AI/ML:
-  transformers (Hugging Face)
-  pytorch (CPU Optimized for Deployment)
-  Database: Supabase (PostgreSQL)
-  Containerization: Docker
+## Key Features
 
-Frontend (Client)
-  Core: HTML5, CSS3, JavaScript
-  Features: Hiệu ứng Loading, CSS Animations, Mobile-first design.
+- **Fast classification:** Uses an XLM-R model fine-tuned for Vietnamese to classify text with low latency.
+- **Clear results:** Quickly returns a "Malicious / Safe" label with a confidence score.
+- **Storage & Analytics:** Integrates Supabase to store detection history for lookup and future model retraining.
+- **Modern Deployment:** Decoupled architecture, with the backend running in Docker on Hugging Face Spaces and the frontend on Vercel.
 
-Deployment (DevOps)
-  Backend: Hugging Face Spaces (Docker SDK).
-  Frontend: Vercel.
-  Source Control: GitHub.
+## How It Works
 
-Cài đặt & Chạy Local (Installation)
-1. Clone dự án
-  git clone [https://github.com/ngxuantien/Phishing_and_Social_Engineering_Detector.git](https://github.com/ngxuantien/Phishing_and_Social_Engineering_Detector.git)
-  cd Phishing_and_Social_Engineering_Detector
+1. **Input:** The user enters a text message or URL.
+2. **Preprocessor:** Detects the input type (text or URL).
+3. **XLM-R:** Performs semantic analysis of the text.
+4. **Output:** Returns the final classification result.
 
-2. Cấu hình Backend
-  Di chuyển vào thư mục backend và tạo môi trường ảo:
-    cd backend
-    python -m venv venv
-    source venv/bin/activate  # Trên Windows: venv\Scripts\activate
-  
-  Cài đặt thư viện:
-    pip install -r requirements.txt
-    Tạo file .env và cấu hình các biến môi trường:
-    MODEL_ID=nxtcute/xlm-r-finetuned-vi  # Link repo trên Hugging Face
-    DEEPSEEK_API_KEY=sk-xxxxxxxxxxxx     # API Key của DeepSeek
-    SUPABASE_URL=[https://xxxx.supabase.co](https://xxxx.supabase.co)
-    SUPABASE_KEY=eyJh...
-  
-  Chạy Server:
-    uvicorn main:app --reload
-    Server sẽ chạy tại: http://127.0.0.1:8000
+## Model Performance
 
-3. Cấu hình Frontend
-  Mở file frontend/app.js và cập nhật API Endpoint:
-    const API_URL = "[http://127.0.0.1:8000/api/detect](http://127.0.0.1:8000/api/detect)"; // Nếu chạy local
-    [//link Cloud nếu đã deploy](https://phishing-and-social-engineering-det-two.vercel.app/)
-    Mở file frontend/index.html trên trình duyệt để trải nghiệm.
-  
-  Docker Deployment
-    Dự án đã được tối ưu hóa Dockerfile để deploy trên các nền tảng giới hạn tài nguyên (như Hugging Face Spaces Free Tier).
-    # Build Docker Image
-    docker build -t phishing-api .
-    # Run Container
-    docker run -p 7860:7860 --env-file .env phishing-api
+- **Base model:** XLM-RoBERTa
+- **Dataset:** 6,000+ Vietnamese samples (balanced, ~45% malicious / 55% safe), compiled from public datasets on Hugging Face and published research
+- **Accuracy:** 0.96
+- **Model on Hugging Face:** [nxtcute/xlm-r-finetuned-vi](https://huggingface.co/nxtcute/xlm-r-finetuned-vi)
 
-API Documentation
-  POST /api/detect
-  Request Body:
-  {
-    "text": "Tài khoản của bạn bị khóa. Truy cập bank-verify-vn.com để mở lại."
-  }
-  
-  Response:
-  {
-    "status": "success",
-    "label": "ĐỘC HẠI (PHISHING)",
-    "score": 0.98,
-    "message": "phát hiện mối đe dọa kỹ thuật/lừa đảo."
-  }
+## Tech Stack
+
+### Backend (API & AI Core)
+- **Language:** Python 3.10
+- **Framework:** FastAPI (high-performance async API)
+- **AI/ML:** Hugging Face `transformers`, PyTorch (CPU-optimized for deployment)
+- **Database:** Supabase (PostgreSQL)
+- **Containerization:** Docker
+
+### Frontend (Client)
+- **Core:** HTML5, CSS3, JavaScript
+- **Features:** Loading effects, CSS animations, mobile-first design
+
+### Deployment (DevOps)
+- **Backend:** Hugging Face Spaces (Docker SDK)
+- **Frontend:** Vercel
+- **Source Control:** GitHub
+
+## Installation & Running Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ngxuantien/Phishing_and_Social_Engineering_Detector.git
+cd Phishing_and_Social_Engineering_Detector
+```
+
+### 2. Set up the backend
+
+Go to the `backend` folder and create a virtual environment:
+
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file and configure the environment variables:
+
+```env
+MODEL_ID=nxtcute/xlm-r-finetuned-vi   # Hugging Face model repo
+DEEPSEEK_API_KEY=sk-xxxxxxxxxxxx      # DeepSeek API key
+SUPABASE_URL=https://xxxx.supabase.co
+SUPABASE_KEY=eyJh...
+```
+
+Start the server:
+
+```bash
+uvicorn main:app --reload
+```
+
+The server will run at `http://127.0.0.1:8000`.
+
+### 3. Set up the frontend
+
+Open `frontend/app.js` and update the API endpoint:
+
+```javascript
+const API_URL = "http://127.0.0.1:8000/api/detect"; // For local development
+```
+
+Then open `frontend/index.html` in your browser.
+
+## Docker Deployment
+
+The Dockerfile is optimized for resource-limited platforms such as the Hugging Face Spaces free tier.
+
+```bash
+# Build the Docker image
+docker build -t phishing-api .
+
+# Run the container
+docker run -p 7860:7860 --env-file .env phishing-api
+```
+
+## API Documentation
+
+### `POST /api/detect`
+
+**Request body:**
+
+```json
+{
+  "text": "Tài khoản của bạn bị khóa. Truy cập bank-verify-vn.com để mở lại."
+}
+```
+
+> Example input (Vietnamese): *"Your account has been locked. Visit bank-verify-vn.com to unlock it."*
+
+**Response:**
+
+```json
+{
+  "status": "success",
+  "label": "ĐỘC HẠI (PHISHING)",
+  "score": 0.98,
+  "message": "phát hiện mối đe dọa kỹ thuật/lừa đảo."
+}
+```
+
+> The API returns labels and messages in Vietnamese. `"ĐỘC HẠI"` means *"Malicious"*.
